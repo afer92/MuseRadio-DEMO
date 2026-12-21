@@ -79,6 +79,11 @@ jobs:
 
       - name: 8. Compiler et vérifier le firmware (muse-radio-s3-squeezelite)
         working-directory: edition
+        env:
+          PLATFORMIO_BUILD_FLAGS: >-
+            -DCORE_DEBUG_LEVEL=0
+            -DENABLE_SPOTIFY_CONNECT=0
+            -Os
         run: |
           if ! python firmware.py build muse-radio-s3-squeezelite; then
             echo "=== FIN DU LOG DE COMPILATION ==="
