@@ -23,7 +23,7 @@ jobs:
           set -eu
           d="$PWD/targets/muse-radio"
           r="$d/RadioV01"
-          t="$d/tools/lms-view-sim"
+          t="$PWD/tools/lms-view-sim"
           out="$(mktemp -d)"
           cd "$out"
           for name in handover mic volume usb-level eq-rates; do
