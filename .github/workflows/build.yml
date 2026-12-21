@@ -46,10 +46,10 @@ jobs:
             -o check-screen
           ./check-screen
 
-      - name: 3. Installer Python 3.11 et protoc via apt
+      - name: 3. Installer Python 3.11, protoc et mklittlefs via apt
         run: |
           sudo apt-get update
-          sudo apt-get install -y protobuf-compiler
+          sudo apt-get install -y protobuf-compiler mklittlefs
           protoc --version
         
       - name: 4. Configurer la version de Python
@@ -89,7 +89,7 @@ jobs:
             exit 1
           fi
           python firmware.py verify muse-radio-s3-squeezelite
-          ~/.platformio/packages/tool-mklittlefs/mklittlefs -c targets/muse-radio/RadioV01/data -b 4096 -p 256 -s 917504 build/littlefs.bin
+          mklittlefs -c targets/muse-radio/RadioV01/data -b 4096 -p 256 -s 917504 build/littlefs.bin
 
       - name: 8b. Sauvegarder le log complet en cas d'erreur
         if: failure()
@@ -106,6 +106,7 @@ jobs:
             edition/build/muse-s3-muse_radio_squeezelite/muse_radio_squeezelite/firmware.bin
             edition/build/muse-s3-muse_radio_squeezelite/muse_radio_squeezelite/firmware.factory.bin
             edition/build/muse-s3-muse_radio_squeezelite/muse_radio_squeezelite/partitions.bin
+            edition/build/littlefs.bin
             edition/dist/web/SerialConfig/firmware/muse-radio-s3-squeezelite/*
 
       - name: 10. Créer une GitHub Release (uniquement sur un tag v*)
