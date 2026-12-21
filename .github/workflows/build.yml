@@ -79,14 +79,9 @@ jobs:
 
       - name: 8. Compiler et vérifier le firmware (muse-radio-s3-squeezelite)
         working-directory: edition
-        env:
-          PLATFORMIO_BUILD_FLAGS: >-
-            -UCORE_DEBUG_LEVEL
-            -DCORE_DEBUG_LEVEL=0
-            -UENABLE_SPOTIFY_CONNECT
-            -DENABLE_SPOTIFY_CONNECT=0
-            -Os
         run: |
+          sed -i 's/ENABLE_SPOTIFY_CONNECT=1/ENABLE_SPOTIFY_CONNECT=0/g' targets/muse-radio/platformio.ini
+          sed -i 's/CORE_DEBUG_LEVEL=[0-9]/CORE_DEBUG_LEVEL=0/g' targets/muse-radio/platformio.ini
           if ! python firmware.py build muse-radio-s3-squeezelite; then
             echo "=== FIN DU LOG DE COMPILATION ==="
             tail -n 120 build/muse-s3-muse_radio_squeezelite.log
