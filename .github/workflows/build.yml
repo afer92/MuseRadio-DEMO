@@ -81,7 +81,9 @@ jobs:
         working-directory: edition
         env:
           PLATFORMIO_BUILD_FLAGS: >-
+            -UCORE_DEBUG_LEVEL
             -DCORE_DEBUG_LEVEL=0
+            -UENABLE_SPOTIFY_CONNECT
             -DENABLE_SPOTIFY_CONNECT=0
             -Os
         run: |
