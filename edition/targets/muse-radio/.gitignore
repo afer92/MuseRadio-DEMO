@@ -1,0 +1,8 @@
+.pio/
+.venv-airplay-test/
+compile_commands.json
+managed_components/
+/RadioV01/RadioV01.ino.cpp
+sdkconfig.*
+!sdkconfig.defaults
+!sdkconfig.network-preview.defaults
