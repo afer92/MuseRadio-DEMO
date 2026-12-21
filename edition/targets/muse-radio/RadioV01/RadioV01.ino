@@ -1374,7 +1374,7 @@ static bool localUiDisplayOverrideActive()
 {
   return localUiDisplayOverrideMask != 0;
 }
-#if ENABLE_SPOTIFY_CONNECT
+#if ENABLE_SPOTIFY_CONNECT || ENABLE_MUSE_NETWORK_AUDIO
 static const int SPOTIFY_COVER_X = PLAYBACK_ART_X;
 static const int SPOTIFY_COVER_Y = PLAYBACK_ART_Y;
 static const int SPOTIFY_COVER_SIZE = PLAYBACK_ART_SIZE;
