@@ -80,9 +80,20 @@ jobs:
       - name: 8. Compiler et vérifier le firmware (muse-radio-s3-squeezelite)
         working-directory: edition
         run: |
-          python firmware.py build muse-radio-s3-squeezelite
+          if ! python firmware.py build muse-radio-s3-squeezelite; then
+            echo "=== FIN DU LOG DE COMPILATION ==="
+            tail -n 120 build/muse-s3-muse_radio_squeezelite.log
+            exit 1
+          fi
           python firmware.py verify muse-radio-s3-squeezelite
           python -c "from pathlib import Path; import hashlib; b=Path('build/muse-s3-muse_radio_squeezelite/muse_radio_squeezelite/firmware.bin').read_bytes(); print(f'Taille: {len(b)} octets ({4194304-len(b)} octets libres sur app0), SHA256: {hashlib.sha256(b).hexdigest()}')"
+
+      - name: 8b. Sauvegarder le log complet en cas d'erreur
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-error-log
+          path: edition/build/muse-s3-muse_radio_squeezelite.log
 
       - name: 9. Publier les binaires dans les Artifacts (tous les push)
         uses: actions/upload-artifact@v4
