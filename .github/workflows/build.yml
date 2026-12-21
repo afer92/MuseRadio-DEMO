@@ -46,10 +46,10 @@ jobs:
             -o check-screen
           ./check-screen
 
-      - name: 3. Installer Python 3.11, protoc et mklittlefs via apt
+      - name: 3. Installer Python 3.11 et protoc via apt
         run: |
           sudo apt-get update
-          sudo apt-get install -y protobuf-compiler mklittlefs
+          sudo apt-get install -y protobuf-compiler
           protoc --version
         
       - name: 4. Configurer la version de Python
@@ -67,10 +67,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pio-muse-
 
-      - name: 6. Installer PlatformIO et protobuf
+      - name: 6. Installer PlatformIO, protobuf et tool-mklittlefs
         run: |
           python -m pip install --upgrade pip
           pip install platformio==6.1.19 protobuf==4.25.3
+          pio pkg install -g -t "pioarduino/tool-mklittlefs" || pio pkg install -g -t "tool-mklittlefs"
 
       - name: 7. Configurer l'environnement local de build
         working-directory: edition
@@ -89,7 +90,9 @@ jobs:
             exit 1
           fi
           python firmware.py verify muse-radio-s3-squeezelite
-          mklittlefs -c targets/muse-radio/RadioV01/data -b 4096 -p 256 -s 917504 build/littlefs.bin
+          python -c "from pathlib import Path; import hashlib; b=Path('build/muse-s3-muse_radio_squeezelite/muse_radio_squeezelite/firmware.bin').read_bytes(); print(f'Taille: {len(b)} octets ({4194304-len(b)} octets libres sur app0), SHA256: {hashlib.sha256(b).hexdigest()}')"
+          MKLFS=$(find ~/.platformio/packages -name mklittlefs -type f | head -n 1)
+          "$MKLFS" -c targets/muse-radio/RadioV01/data -b 4096 -p 256 -s 917504 build/littlefs.bin
 
       - name: 8b. Sauvegarder le log complet en cas d'erreur
         if: failure()
