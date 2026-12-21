@@ -1,0 +1,38 @@
+#pragma once
+
+#include <TFT_eSPI.h>
+#include "AudioPlaybackMonitor.h"
+
+#include "PlaybackLayout.h"
+
+struct PlaybackLabels {
+  char title[192];
+  char subtitle[96];
+  char station[96];  // Live LMS station, independent of track metadata.
+  bool cover;
+};
+
+struct PlaybackDisplayData {
+  AudioMode mode;
+  const char* title;
+  const char* subtitle;
+  const char* codec;
+  const char* sync;
+  const char* bufferLabel;
+  uint32_t bufferEvents;
+  AudioPlaybackSnapshot output;
+  bool diagnostics;
+  bool hasCover;
+  bool progressKnown = false;
+  bool hideTime = false;   // no clock and no LIVE tag (the idle Squeezelite page)
+  uint32_t positionMs = 0;
+  uint32_t durationMs = 0;   // 0: show the elapsed time alone
+  bool showPlay = false;
+  int volumePercent = -1;
+};
+
+// "Internet Radio", "Squeezelite", ...: the name shown for a source.
+const char* playbackSourceLabel(AudioMode source);
+
+// Returns true if the body was repainted and its artwork needs refreshing.
+bool drawPlaybackDisplay(TFT_eSPI& screen, const PlaybackDisplayData& data, uint32_t now, bool redraw);
