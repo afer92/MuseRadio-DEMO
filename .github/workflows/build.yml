@@ -89,7 +89,7 @@ jobs:
             exit 1
           fi
           python firmware.py verify muse-radio-s3-squeezelite
-          python -c "from pathlib import Path; import hashlib; b=Path('build/muse-s3-muse_radio_squeezelite/muse_radio_squeezelite/firmware.bin').read_bytes(); print(f'Taille: {len(b)} octets ({4194304-len(b)} octets libres sur app0), SHA256: {hashlib.sha256(b).hexdigest()}')"
+          ~/.platformio/packages/tool-mklittlefs/mklittlefs -c targets/muse-radio/RadioV01/data -b 4096 -p 256 -s 917504 build/littlefs.bin
 
       - name: 8b. Sauvegarder le log complet en cas d'erreur
         if: failure()
