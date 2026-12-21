@@ -82,6 +82,7 @@ jobs:
         run: |
           sed -i 's/ENABLE_SPOTIFY_CONNECT=1/ENABLE_SPOTIFY_CONNECT=0/g' targets/muse-radio/platformio.ini
           sed -i 's/CORE_DEBUG_LEVEL=[0-9]/CORE_DEBUG_LEVEL=0/g' targets/muse-radio/platformio.ini
+          sed -i 's/^#if ENABLE_SPOTIFY_CONNECT\r\?$/#if ENABLE_SPOTIFY_CONNECT || ENABLE_MUSE_NETWORK_AUDIO/' targets/muse-radio/RadioV01/RadioV01.ino
           if ! python firmware.py build muse-radio-s3-squeezelite; then
             echo "=== FIN DU LOG DE COMPILATION ==="
             tail -n 120 build/muse-s3-muse_radio_squeezelite.log
